@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Мой мрак · ASCII</title>
+<meta property="og:image" content="https://vtokyoutro.github.io/mrak-ascii/eye.jpg">
+<style>
+body{margin:0;background:black;color:white}
+video,button{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
+button{background:none;border:none;color:#fff;cursor:pointer;touch-action:manipulation}
+span{display:flex;align-items:center;gap:12px;position:absolute;left:50%;bottom:max(6%,env(safe-area-inset-bottom));transform:translateX(-50%);border:1px solid #ffb39e88;padding:15px 22px;border-radius:40px;background:#100607ed;font:600 15px system-ui;white-space:nowrap}
+span:before{content:"";border:7px solid transparent;border-left:11px solid #ff405c;border-right:0}
+.play span{display:none}
+@media(hover:hover){button:hover span{border-color:#ff6371}}
+</style>
+<video playsinline loop preload="metadata" poster="eye.jpg" src="mrak.mp4"></video>
+<button aria-label="Смотреть со звуком"><span>Смотреть со звуком</span></button>
+<script>
+const v=document.querySelector('video'),b=document.querySelector('button');
+function sync(){
+ b.classList.toggle('play',!v.paused);
+ b.setAttribute('aria-label',v.paused?'Смотреть со звуком':'Пауза');
+}
+v.onplaying=v.onpause=sync;
+b.onclick=async()=>{
+ if(!v.paused){v.pause();return}
+ try{await v.play()}catch{b.hidden=true;v.controls=true}
+};
+</script>
+</html>
